@@ -1,0 +1,28 @@
+{
+ "mode":"apparatus", "name":"display", "title":"Water display   /   Recirculation and collection",
+ "width_mm":190, "dpi":300, "size":20,
+ "evidence":{
+   "feed":{"file":"note.txt","locator":"line 2, sentence 1","quote":"tank T1 outlet O feeds pump P1 inlet I."},
+   "pump":{"file":"note.txt","locator":"line 2, sentence 2","quote":"Pump P1 outlet O feeds filter F1 inlet I."},
+   "loop":{"file":"note.txt","locator":"line 2, sentence 3","quote":"Filter F1 outlet R returns water to tank T1 inlet R."},
+   "drain":{"file":"note.txt","locator":"line 2, sentence 4","quote":"Filter F1 outlet D discharges water to collector C1 inlet I."}
+ },
+ "nodes":[
+   {"id":"T1","label":"Tank T1","kind":"tank","w":176,"xy":[48,108],"src":["feed","loop"],
+    "ports":{"O":{"role":"out","side":"R","medium":"water"},"R":{"role":"in","side":"B","medium":"water"}}},
+   {"id":"P1","label":"Pump P1","kind":"pump","w":176,"xy":[313,108],"src":["feed","pump"],
+    "ports":{"I":{"role":"in","side":"L"},"O":{"role":"out","side":"R"}}},
+   {"id":"F1","label":"Filter F1","kind":"filter","w":176,"xy":[578,108],"src":["pump","loop","drain"],
+    "ports":{"I":{"role":"in","side":"L"},"R":{"role":"out","side":"B"},"D":{"role":"out","side":"R"}}},
+   {"id":"C1","label":"Collector C1","kind":"sink","w":205,"xy":[843,108],"src":"drain",
+    "ports":{"I":{"role":"in","side":"L","medium":"water"}}}
+ ],
+ "edges":[
+   {"id":"pipe-a","type":"material","from":"T1","out":"O","to":"P1","in":"I","medium":"water","src":"feed"},
+   {"id":"pipe-b","type":"material","from":"P1","out":"O","to":"F1","in":"I","medium":"water","src":"pump"},
+   {"id":"recover","type":"return","from":"F1","out":"R","to":"T1","in":"R","medium":"water","label":"R to R","via":[[405,272]],"src":"loop"},
+   {"id":"collect","type":"waste","from":"F1","out":"D","to":"C1","in":"I","medium":"water","label":"D to I","src":"drain"}
+ ],
+ "styles":{"material":{"label":"Water flow"},"return":{"label":"Water return"},"waste":{"label":"Water discharge"}},
+ "expected":{"nodes":4,"edges":4,"kinds":{"pump":1},"required":[{"from":"F1","out":"R","to":"T1","in":"R","type":"return"}],"forbidden":[["C1","F1"]]}
+}

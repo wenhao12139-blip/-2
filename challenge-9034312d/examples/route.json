@@ -1,0 +1,28 @@
+{
+ "mode":"route","name":"review","title":"Illustration project   /   Review cycle",
+ "width_mm":210,"size":21,"dpi":300,
+ "evidence":{
+  "initial":{"file":"note.txt","locator":"line 4","quote":"step 1 transcribes a sketch."},
+  "split":{"file":"note.txt","locator":"line 4","quote":"Steps 2a (labels) and 2b (layout) proceed in parallel after step 1."},
+  "judge":{"file":"note.txt","locator":"line 4","quote":"Review at step 3 requires both drafts."},
+  "result":{"file":"note.txt","locator":"line 4","quote":"If accepted, step 4 releases a proof. Otherwise return to step 2b."}
+ },
+ "nodes":[
+  {"id":"copy","label":"Transcribe","detail":"Sketch","step":"1","xy":[50,205],"w":206,"src":"initial"},
+  {"id":"words","label":"Labels","step":"2a","xy":[370,126],"w":174,"src":"split"},
+  {"id":"layout","label":"Layout","step":"2b","xy":[370,293],"w":174,"src":"split"},
+  {"id":"review","label":"Review","detail":"Both drafts","kind":"decision","step":"3","xy":[661,205],"src":["judge","result"]},
+  {"id":"proof","label":"Release","detail":"Proof","kind":"milestone","step":"4","xy":[1004,205],"w":176,"src":"result","fill":"#E5F5EE","stroke":"#197963"}
+ ],
+ "groups":[{"id":"drafts","members":["words","layout"],"label":"Parallel drafts","src":["split","judge"]}],
+ "edges":[
+  {"id":"draft-a","type":"sequence","from":"copy","to":"words","src":"split"},
+  {"id":"draft-b","type":"sequence","from":"copy","to":"layout","src":"split"},
+  {"id":"needs-a","type":"dependency","from":"words","to":"review","src":"judge"},
+  {"id":"needs-b","type":"dependency","from":"layout","to":"review","src":"judge"},
+  {"id":"accept","type":"sequence","from":"review","to":"proof","condition":"Accepted","src":"result"},
+  {"id":"revise","type":"return","from":"review","to":"layout","condition":"Otherwise","via":[[610,452]],"src":"result"}
+ ],
+ "styles":{"dependency":{"label":"Required draft"},"return":{"label":"Revise"}},
+ "expected":{"steps":{"words":"2a","layout":"2b"},"before":[["words","proof"],["layout","proof"]],"forbidden":[["words","layout"],["layout","words"]]}
+}

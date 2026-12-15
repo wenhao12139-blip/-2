@@ -1,0 +1,5 @@
+Synthetic examples only. Not a real case.
+In the water display, tank T1 outlet O feeds pump P1 inlet I. Pump P1 outlet O feeds filter F1 inlet I. Filter F1 outlet R returns water to tank T1 inlet R. Filter F1 outlet D discharges water to collector C1 inlet I.
+Revision request: change only the caption from 'Run 1' to 'Run 2'.
+For the illustration project, step 1 transcribes a sketch. Steps 2a (labels) and 2b (layout) proceed in parallel after step 1. Review at step 3 requires both drafts. If accepted, step 4 releases a proof. Otherwise return to step 2b.
+The project review and drafting stages use the terms Drafts, Review and Release.
